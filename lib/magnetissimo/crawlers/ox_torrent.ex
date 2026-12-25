@@ -47,7 +47,7 @@ defmodule Magnetissimo.Crawlers.OxTorrent do
   # that start failing with DNS or connection errors most likely mean it moved
   # again: change it here, and the source's url in `Magnetissimo.Seeds` with
   # it.
-  @base_url "https://ww1.oxtorrent.run"
+  @base_url "https://www.oxtorrent8.cc"
   @source_name "OxTorrent"
 
   # Ten pages five at a time drew no complaint from the site. Each page is
