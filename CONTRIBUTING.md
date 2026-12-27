@@ -310,7 +310,6 @@ mkdir -p /tmp/mg && DATABASE_PATH=/tmp/mg/m.db PORT=4100 \
 
 ## Still to build
 
-- A health check route, for Docker's `HEALTHCHECK` and uptime monitors.
 - More tests for `TorrentLive`; there are a few, for its file list.
 - The DHT crawler's metadata fetch speaks plaintext only. Some peers insist
   on Message Stream Encryption (MSE) and close the connection; supporting
