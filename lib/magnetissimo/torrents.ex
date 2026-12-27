@@ -118,8 +118,9 @@ defmodule Magnetissimo.Torrents do
   # list without a search. Picking the DHT as a source shows them.
   defp without_dht(query, opts) do
     if Keyword.get(opts, :source_ids, []) == [] do
-      dht = from s in Source, where: s.name == @dht, select: s.id
-      where(query, [t], t.source_id not in subquery(dht))
+      # Positive filtering lets SQLite select site rows through source_id before sorting.
+      sources = from s in Source, where: s.name != @dht, select: s.id
+      where(query, [t], t.source_id in subquery(sources))
     else
       query
     end
